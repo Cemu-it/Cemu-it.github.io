@@ -1,22 +1,815 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cemu-it | تطبيقات الأندرويد</title>
-  <style>
-    body { font-family: Tahoma, Arial, sans-serif; max-width: 640px; margin: 60px auto; padding: 0 20px; line-height: 1.8; color: #222; }
-    h1 { font-size: 1.6rem; }
-    a { color: #1a73e8; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>م. محمد جميل غازي الشيخ | مهندس مدني ومطور تطبيقات هندسية</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cairo for Arabic & Inter for English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Cairo', 'sans-serif'],
+                        english: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        },
+                        engineering: {
+                            dark: '#0f172a',
+                            card: '#1e293b',
+                            accent: '#0ea5e9',
+                            gold: '#f59e0b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تطبيق الخط المناسب تلقائياً حسب اللغة */
+        html[lang="ar"] body {
+            font-family: 'Cairo', sans-serif;
+        }
+        html[lang="en"] body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* خلفية شبكية هندسية خفيفة (Blueprint Grid) */
+        .blueprint-bg {
+            background-image: 
+                linear-gradient(to right, rgba(37, 99, 235, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(37, 99, 235, 0.06) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .dark .blueprint-bg {
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+    </style>
 </head>
-<body>
-  <h1>Cemu-it</h1>
-  <p>مطوّر تطبيقات أندرويد وسطح المكتب باستخدام .NET MAUI.</p>
-  <h2>روابط</h2>
-  <ul>
-    <li><a href="https://cemu-it.github.io/ProfileSurvey-Policy/">سياسة الخصوصية</a></li>
-    <li><a href="https://github.com/Cemu-it">GitHub</a></li>
-  </ul>
+<body class="bg-slate-50 text-slate-800 dark:bg-engineering-dark dark:text-slate-100 transition-colors duration-300 blueprint-bg">
+
+    <!-- ==================== شريط التنقل العلوي (Navbar) ==================== -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- الشعار / الاسم المختصر -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-600 to-sky-500 flex items-center justify-center text-white font-bold text-lg shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-base sm:text-lg block leading-tight text-slate-900 dark:text-white" data-i18n="navName">م. محمد جميل الشيخ</span>
+                        <span class="text-xs text-primary-600 dark:text-sky-400 font-medium block" data-i18n="navSubtitle">هندسة مدنية & برمجيات هندسية</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل (لشاشات الكمبيوتر) -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-semibold">
+                    <a href="#about" class="hover:text-primary-600 dark:hover:text-sky-400 transition-colors" data-i18n="navAbout">نبذة عني</a>
+                    <a href="#apps" class="hover:text-primary-600 dark:hover:text-sky-400 transition-colors flex items-center gap-1.5">
+                        <span data-i18n="navApps">التطبيقات الهندسية</span>
+                        <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-primary-100 text-primary-700 dark:bg-sky-900/60 dark:text-sky-300">Apps</span>
+                    </a>
+                    <a href="#experience" class="hover:text-primary-600 dark:hover:text-sky-400 transition-colors" data-i18n="navExp">الخبرات الهندسية</a>
+                    <a href="#contact" class="hover:text-primary-600 dark:hover:text-sky-400 transition-colors" data-i18n="navContact">تواصل معي</a>
+                </nav>
+
+                <!-- أزرار التحكم (تبديل اللغة + الوضع الليلي) -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- زر تبديل اللغة -->
+                    <button id="langToggle" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2 shadow-sm transition-all cursor-pointer">
+                        <i class="fa-solid fa-globe text-primary-600 dark:text-sky-400"></i>
+                        <span id="langLabel">English</span>
+                    </button>
+
+                    <!-- زر الوضع الليلي -->
+                    <button id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode" class="w-9 h-9 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center text-slate-700 dark:text-amber-400 shadow-sm transition-all cursor-pointer">
+                        <i id="themeIcon" class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== القسم الرئيسي (Hero Section) ==================== -->
+    <section id="about" class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- النص التعريفي -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-start">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-50 dark:bg-sky-950/70 border border-primary-200 dark:border-sky-800 text-primary-700 dark:text-sky-300 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span data-i18n="heroBadge">مهندس مدني مصري • مطور حلول وتطبيقات هندسية</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                        <span data-i18n="heroGreeting">أهلاً، أنا</span>
+                        <span class="block mt-1 text-transparent bg-clip-text bg-gradient-to-r from-primary-600 via-sky-500 to-teal-500" data-i18n="fullName">
+                            محمد جميل غازي الشيخ
+                        </span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0" data-i18n="heroBio">
+                        مهندس مدني خريج كلية الهندسة – جامعة كفر الشيخ (دفعة 2011). أعمل بقطاع المشروعات بوزارة الموارد المائية والري في جمهورية مصر العربية، وأجمع بين الخبرة الميدانية والتصميمية في مشروعات البنية التحتية وبين تطوير وبناء التطبيقات والأدوات الهندسية الاحترافية لمختلف المنصات.
+                    </p>
+
+                    <!-- أزرار الإجراءات السريعة -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#apps" class="px-6 py-3.5 rounded-2xl bg-primary-600 hover:bg-primary-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-primary-600/25 flex items-center gap-2.5 transition-all hover:-translate-y-0.5">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span data-i18n="btnExploreApps">استكشف التطبيقات الهندسية</span>
+                        </a>
+                        <a href="#contact" class="px-6 py-3.5 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-white border border-slate-300 dark:border-slate-700 font-bold text-sm sm:text-base shadow-sm flex items-center gap-2.5 transition-all">
+                            <i class="fa-regular fa-envelope text-primary-600 dark:text-sky-400"></i>
+                            <span data-i18n="btnContactMe">تواصل معي</span>
+                        </a>
+                    </div>
+
+                    <!-- شارات المتاجر الإلكترونية -->
+                    <div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3" data-i18n="publishedOn">
+                            تطبيقاتي منشورة ومتاحة على المتاجر الرسمية:
+                        </p>
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs font-semibold shadow-sm">
+                                <i class="fa-brands fa-google-play text-emerald-500 text-sm"></i> Google Play
+                            </span>
+                            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs font-semibold shadow-sm">
+                                <i class="fa-brands fa-apple text-slate-700 dark:text-slate-200 text-base"></i> App Store
+                            </span>
+                            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs font-semibold shadow-sm">
+                                <i class="fa-brands fa-microsoft text-sky-500 text-sm"></i> Microsoft Store
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة البيانات الهندسية (Engineering ID Card) -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white dark:bg-engineering-card rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700/80 shadow-xl relative overflow-hidden">
+                        <!-- زخرفة هندسية -->
+                        <div class="absolute -top-12 -end-12 w-36 h-36 rounded-full bg-primary-500/10 blur-2xl"></div>
+                        
+                        <div class="flex items-center gap-4 pb-6 border-b border-slate-100 dark:border-slate-700/70">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-primary-700 to-sky-500 flex items-center justify-center text-white text-2xl font-bold shadow-lg shrink-0">
+                                <i class="fa-solid fa-helmet-safety"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white" data-i18n="cardTitle">البطاقة التعريفية</h2>
+                                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="cardSubtitle">سجل المهندس والمطور</p>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-4 mt-6 text-sm">
+                            <li class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-primary-50 dark:bg-slate-800 text-primary-600 dark:text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-400 block" data-i18n="eduLabel">المؤهل الدراسي</span>
+                                    <span class="font-bold text-slate-800 dark:text-slate-100" data-i18n="eduValue">بكالوريوس الهندسة المدنية – جامعة كفر الشيخ (2011)</span>
+                                </div>
+                            </li>
+
+                            <li class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-primary-50 dark:bg-slate-800 text-primary-600 dark:text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-building-columns"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-400 block" data-i18n="workLabel">جهة العمل الحالية</span>
+                                    <span class="font-bold text-slate-800 dark:text-slate-100" data-i18n="workValue">قطاع المشروعات – وزارة الموارد المائية والري (مصر)</span>
+                                </div>
+                            </li>
+
+                            <li class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-primary-50 dark:bg-slate-800 text-primary-600 dark:text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-bridge-water"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-400 block" data-i18n="specLabel">التخصص الهندسي</span>
+                                    <span class="font-bold text-slate-800 dark:text-slate-100" data-i18n="specValue">العقود والمقايسات، الرسومات التنفيذية، الكباري وتأهيل الترع والجسور</span>
+                                </div>
+                            </li>
+
+                            <li class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-code"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-400 block" data-i18n="devLabel">التطوير البرمجي</span>
+                                    <span class="font-bold text-slate-800 dark:text-slate-100" data-i18n="devValue">بناء تطبيقات المساحة والهندسة المدنية (Android, iOS, Windows)</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== القسم الأهم: التطبيقات الهندسية (Engineering Apps) ==================== -->
+    <section id="apps" class="py-16 sm:py-24 bg-white/80 dark:bg-slate-900/60 border-y border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- عنوان القسم -->
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 text-xs font-bold uppercase tracking-wider mb-3" data-i18n="appsTag">
+                    البرمجيات والأدوات الهندسية
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-4" data-i18n="appsHeading">
+                    تطبيقاتي الهندسية على المتاجر العالمية
+                </h2>
+                <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="appsDesc">
+                    أقوم بتصميم وبرمجة تطبيقات هندسية متخصصة تخدم المهندسين المدنيين والمساحين في الموقع والمكتب الفني. اضغط على أي بطاقة للانتقال إلى الصفحة الخاصة بالتطبيق وتفاصيل التحميل.
+                </p>
+            </div>
+
+            <!-- شبكة البطاقات (يتم توليدها ديناميكياً عبر JavaScript لسهولة إضافة تطبيقات جديدة مستقبلاً) -->
+            <div id="appsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Cards injected via JS -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== قسم الخبرات والمهام الهندسية (Engineering Expertise) ==================== -->
+    <section id="experience" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 text-xs font-bold uppercase tracking-wider mb-3" data-i18n="expTag">
+                    الخبرة العملية والمكتب الفني
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-4" data-i18n="expHeading">
+                    مجالات العمل في قطاع المشروعات
+                </h2>
+                <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base" data-i18n="expDesc">
+                    خبرة ممتدة منذ عام 2011 في إدارة وتجهيز مستندات ومشروعات الخطة الاستثمارية والبنية التحتية بوزارة الموارد المائية والري.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- بطاقة 1 -->
+                <div class="bg-white dark:bg-engineering-card p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-file-contract"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2" data-i18n="exp1Title">العقود والمقايسات</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="exp1Desc">
+                        إعداد وصياغة العقود الهندسية وجداول الكميات والمقايسات التقديرية والتنفيذية لمشروعات الخطة الاستثمارية.
+                    </p>
+                </div>
+
+                <!-- بطاقة 2 -->
+                <div class="bg-white dark:bg-engineering-card p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2" data-i18n="exp2Title">الرسومات الفنية والتنفيذية</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="exp2Desc">
+                        إعداد ومراجعة اللوحات الهندسية والرسومات التنفيذية (Shop Drawings) والقطاعات الطولية والعرضية بدقة عالية.
+                    </p>
+                </div>
+
+                <!-- بطاقة 3 -->
+                <div class="bg-white dark:bg-engineering-card p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-50 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-water"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2" data-i18n="exp3Title">الكباري وتأهيل الترع</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="exp3Desc">
+                        مشروعات إنشاء وإحلال الكباري على المجاري المائية، وأعمال تأهيل وتبطين الترع وحماية وتدعيم الجسور.
+                    </p>
+                </div>
+
+                <!-- بطاقة 4 -->
+                <div class="bg-white dark:bg-engineering-card p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2" data-i18n="exp4Title">المباني والوحدات السكنية</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="exp4Desc">
+                        الإشراف وإعداد مستندات مشروعات إنشاء المباني الإدارية والوحدات السكنية وأعمال البنية التحتية المتكاملة.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== قسم التواصل (Contact Section) ==================== -->
+    <section id="contact" class="py-16 sm:py-20 bg-slate-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 blueprint-bg"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold uppercase tracking-wider mb-3" data-i18n="contactTag">
+                تواصل مباشر
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold mb-4" data-i18n="contactHeading">
+                هل لديك استفسار هندسي أو برمجي؟
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8" data-i18n="contactDesc">
+                يسعدني تواصلك بشأن التطبيقات الهندسية، المقترحات التطويرية، أو الاستشارات الفنية عبر البريد الإلكتروني الشخصي.
+            </p>
+
+            <!-- بطاقة البريد الإلكتروني مع زر النسخ المباشر -->
+            <div class="inline-flex flex-col sm:flex-row items-center gap-3 p-3 sm:p-4 rounded-3xl bg-slate-800/90 border border-slate-700 shadow-2xl">
+                <div class="flex items-center gap-3 px-3">
+                    <div class="w-10 h-10 rounded-xl bg-primary-600/20 text-sky-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <a href="mailto:mu7amd.gamil@gmail.com" class="font-english font-bold text-base sm:text-lg text-white hover:text-sky-400 transition-colors" dir="ltr">
+                        mu7amd.gamil@gmail.com
+                    </a>
+                </div>
+                
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+                    <a href="mailto:mu7amd.gamil@gmail.com" class="px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-500 text-white text-xs sm:text-sm font-bold transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span data-i18n="btnSendEmail">إرسال رسالة</span>
+                    </a>
+                    <button onclick="copyEmail()" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs sm:text-sm font-bold transition-colors flex items-center gap-2 cursor-pointer">
+                        <i class="fa-regular fa-copy"></i>
+                        <span id="copyBtnText" data-i18n="btnCopy">نسخ</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== التذييل (Footer) ==================== -->
+    <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-800/80 text-center text-xs sm:text-sm">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p data-i18n="footerRights">
+                © <span id="year"></span> م. محمد جميل غازي الشيخ. جميع الحقوق محفوظة.
+            </p>
+            <p class="text-slate-500" data-i18n="footerTag">
+                هندسة مدنية • تطوير برمجيات وتطبيقات هندسية
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== نافذة تفاصيل التطبيق / معاينة الصفحة الخاصة بالتطبيق (App Details Modal) ==================== -->
+    <!-- تعمل هذه النافذة كصفحة تفصيلية فورية للتطبيق أو تنقلك إلى رابط الصفحة الخارجية للتطبيق -->
+    <div id="appModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative animate-fadeIn">
+            <button onclick="closeAppModal()" class="absolute top-5 end-5 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- رسالة إشعار عائمة (Toast Notification) -->
+    <div id="toast" class="fixed bottom-5 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-emerald-600 text-white text-sm font-bold shadow-xl items-center gap-2">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toastMessage">تم نسخ البريد الإلكتروني بنجاح!</span>
+    </div>
+
+    <!-- ==================== البرمجة والبيانات (JavaScript) ==================== -->
+    <script>
+        // 1. تعيين السنة الحالية تلقائياً
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 2. قاعدة بيانات التطبيقات الهندسية (يمكنك إضافة أي تطبيق جديد هنا مستقبلاً بسهولة تامة)
+        // ملاحظة: يمكنك تغيير خاصية pageUrl لأي تطبيق ليشير إلى صفحة HTML مستقلة مثل "apps/profile-survey.html" أو رابط المتجر مباشرة
+        const engineeringApps = [
+            {
+                id: "profile-survey",
+                featured: true,
+                icon: "fa-chart-area",
+                gradient: "from-sky-500 to-blue-700",
+                // ضع هنا رابط صفحة التطبيق الخاصة على GitHub أو المتجر (مثال: "profile-survey.html" أو رابط خارجي)
+                pageUrl: "profile-survey.html", 
+                openModalFirst: true, // اجعلها false إذا أردت الانتقال المباشر إلى pageUrl عند الضغط على البطاقة
+                title: {
+                    ar: "تطبيق Profile Survey",
+                    en: "Profile Survey App"
+                },
+                category: {
+                    ar: "المساحة والطرق والترع",
+                    en: "Surveying, Roads & Canals"
+                },
+                shortDesc: {
+                    ar: "تطبيق هندسي متخصص لرسم وحساب القطاعات الطولية والعرضية للطرق والترع والمجاري المائية بدقة وسرعة فائقة.",
+                    en: "A specialized engineering application for plotting and calculating longitudinal profiles and cross-sections for roads, canals, and waterways."
+                },
+                fullDesc: {
+                    ar: "تم تطوير تطبيق Profile Survey ليخدم مهندسي المساحة والتنفيذ والمكتب الفني في مشروعات الطرق وتأهيل الترع والجسور. يتيح التطبيق إدخال مناسيب الرفع المساحي، رسم القطاعات الطولية (Longitudinal Profiles) والعرضية (Cross Sections) بمقياس رسم دقيق، وحساب كميات الحفر والردم وتصدير اللوحات الهندسية.",
+                    en: "Profile Survey is engineered for surveying, site, and technical office engineers working on roads and canal rehabilitation projects. It enables importing survey levels, generating accurate Longitudinal Profiles and Cross Sections, computing cut/fill volumes, and exporting engineering drawings."
+                },
+                features: {
+                    ar: [
+                        "رسم القطاعات الطولية (Longitudinal Profile) للطرق والترع",
+                        "رسم القطاعات العرضية (Cross Sections) وحساب الميول الجانبية",
+                        "حساب كميات الحفر والردم بدقة هندسية",
+                        "واجهة سهلة الاستخدام للمهندس في الموقع والمكتب"
+                    ],
+                    en: [
+                        "Generate Longitudinal Profiles for roads and canals",
+                        "Draw Cross Sections with accurate side slopes",
+                        "Precise Cut & Fill earthwork volume calculations",
+                        "Field & office friendly intuitive engineering interface"
+                    ]
+                },
+                stores: [
+                    { name: "Google Play", icon: "fa-brands fa-google-play", url: "https://play.google.com/store" },
+                    { name: "App Store", icon: "fa-brands fa-apple", url: "https://www.apple.com/app-store/" },
+                    { name: "Microsoft Store", icon: "fa-brands fa-microsoft", url: "https://apps.microsoft.com/" }
+                ]
+            },
+            {
+                id: "coming-soon-slot",
+                isPlaceholder: true,
+                icon: "fa-plus",
+                gradient: "from-slate-500 to-slate-700",
+                title: {
+                    ar: "تطبيقات هندسية قادمة",
+                    en: "Upcoming Engineering Apps"
+                },
+                category: {
+                    ar: "قيد التطوير والنشر",
+                    en: "In Development"
+                },
+                shortDesc: {
+                    ar: "يجري العمل حالياً على إضافة المزيد من التطبيقات والأدوات الهندسية في مجالات الهيدروليكا، حساب الكميات، وتصميم المنشآت المائية.",
+                    en: "More specialized engineering tools and applications in hydraulics, quantity surveying, and water structures are being added here soon."
+                }
+            }
+        ];
+
+        // 3. قاموس الترجمة الكامل (عربي / إنجليزي)
+        const translations = {
+            ar: {
+                navName: "م. محمد جميل الشيخ",
+                navSubtitle: "هندسة مدنية & برمجيات هندسية",
+                navAbout: "نبذة عني",
+                navApps: "التطبيقات الهندسية",
+                navExp: "الخبرات الهندسية",
+                navContact: "تواصل معي",
+                heroBadge: "مهندس مدني مصري • مطور حلول وتطبيقات هندسية",
+                heroGreeting: "أهلاً، أنا",
+                fullName: "محمد جميل غازي الشيخ",
+                heroBio: "مهندس مدني خريج كلية الهندسة – جامعة كفر الشيخ (دفعة 2011). أعمل بقطاع المشروعات بوزارة الموارد المائية والري في جمهورية مصر العربية، وأجمع بين الخبرة الميدانية والتصميمية في مشروعات البنية التحتية وبين تطوير وبناء التطبيقات والأدوات الهندسية الاحترافية لمختلف المنصات.",
+                btnExploreApps: "استكشف التطبيقات الهندسية",
+                btnContactMe: "تواصل معي",
+                publishedOn: "تطبيقاتي منشورة ومتاحة على المتاجر الرسمية:",
+                cardTitle: "البطاقة التعريفية",
+                cardSubtitle: "سجل المهندس والمطور",
+                eduLabel: "المؤهل الدراسي",
+                eduValue: "بكالوريوس الهندسة المدنية – جامعة كفر الشيخ (2011)",
+                workLabel: "جهة العمل الحالية",
+                workValue: "قطاع المشروعات – وزارة الموارد المائية والري (مصر)",
+                specLabel: "التخصص الهندسي",
+                specValue: "العقود والمقايسات، الرسومات التنفيذية، الكباري وتأهيل الترع والجسور",
+                devLabel: "التطوير البرمجي",
+                devValue: "بناء تطبيقات المساحة والهندسة المدنية (Android, iOS, Windows)",
+                appsTag: "البرمجيات والأدوات الهندسية",
+                appsHeading: "تطبيقاتي الهندسية على المتاجر العالمية",
+                appsDesc: "أقوم بتصميم وبرمجة تطبيقات هندسية متخصصة تخدم المهندسين المدنيين والمساحين في الموقع والمكتب الفني. اضغط على أي بطاقة للانتقال إلى الصفحة الخاصة بالتطبيق وتفاصيل التحميل.",
+                expTag: "الخبرة العملية والمكتب الفني",
+                expHeading: "مجالات العمل في قطاع المشروعات",
+                expDesc: "خبرة ممتدة منذ عام 2011 في إدارة وتجهيز مستندات ومشروعات الخطة الاستثمارية والبنية التحتية بوزارة الموارد المائية والري.",
+                exp1Title: "العقود والمقايسات",
+                exp1Desc: "إعداد وصياغة العقود الهندسية وجداول الكميات والمقايسات التقديرية والتنفيذية لمشروعات الخطة الاستثمارية.",
+                exp2Title: "الرسومات الفنية والتنفيذية",
+                exp2Desc: "إعداد ومراجعة اللوحات الهندسية والرسومات التنفيذية (Shop Drawings) والقطاعات الطولية والعرضية بدقة عالية.",
+                exp3Title: "الكباري وتأهيل الترع",
+                exp3Desc: "مشروعات إنشاء وإحلال الكباري على المجاري المائية، وأعمال تأهيل وتبطين الترع وحماية وتدعيم الجسور.",
+                exp4Title: "المباني والوحدات السكنية",
+                exp4Desc: "الإشراف وإعداد مستندات مشروعات إنشاء المباني الإدارية والوحدات السكنية وأعمال البنية التحتية المتكاملة.",
+                contactTag: "تواصل مباشر",
+                contactHeading: "هل لديك استفسار هندسي أو برمجي؟",
+                contactDesc: "يسعدني تواصلك بشأن التطبيقات الهندسية، المقترحات التطويرية، أو الاستشارات الفنية عبر البريد الإلكتروني الشخصي.",
+                btnSendEmail: "إرسال رسالة",
+                btnCopy: "نسخ",
+                copiedSuccess: "تم نسخ البريد الإلكتروني بنجاح!",
+                footerRights: `© ${new Date().getFullYear()} م. محمد جميل غازي الشيخ. جميع الحقوق محفوظة.`,
+                footerTag: "هندسة مدنية • تطوير برمجيات وتطبيقات هندسية",
+                viewAppPage: "الانتقال لصفحة التطبيق",
+                featuredBadge: "تطبيق مميز",
+                availableOn: "متوفر على:",
+                keyFeatures: "أبرز مميزات التطبيق:",
+                goToDedicatedPage: "فتح الصفحة المستقلة للتطبيق"
+            },
+            en: {
+                navName: "Eng. Mohamed Gamil El-Sheikh",
+                navSubtitle: "Civil Engineer & App Developer",
+                navAbout: "About Me",
+                navApps: "Engineering Apps",
+                navExp: "Experience",
+                navContact: "Contact",
+                heroBadge: "Egyptian Civil Engineer • Engineering Software Developer",
+                heroGreeting: "Hello, I'm",
+                fullName: "Mohamed Gamil Ghazi El-Sheikh",
+                heroBio: "Civil Engineer graduated from the Faculty of Engineering, Kafrelsheikh University (Class of 2011). Currently working at the Projects Sector, Ministry of Water Resources and Irrigation in Egypt. I combine infrastructure engineering expertise with developing cross-platform engineering applications.",
+                btnExploreApps: "Explore Engineering Apps",
+                btnContactMe: "Contact Me",
+                publishedOn: "Published & available on official app stores:",
+                cardTitle: "Engineer Profile",
+                cardSubtitle: "Civil Engineer & Software Creator",
+                eduLabel: "Education",
+                eduValue: "B.Sc. in Civil Engineering – Kafrelsheikh University (2011)",
+                workLabel: "Current Organization",
+                workValue: "Projects Sector – Ministry of Water Resources & Irrigation (Egypt)",
+                specLabel: "Engineering Domain",
+                specValue: "Contracts, BOQs, Shop Drawings, Bridges, Canals & Embankments",
+                devLabel: "Software Development",
+                devValue: "Building Surveying & Civil Engineering Apps (Android, iOS, Windows)",
+                appsTag: "Engineering Software & Tools",
+                appsHeading: "My Engineering Apps on Global Stores",
+                appsDesc: "I design and build specialized engineering applications tailored for civil and surveying engineers on-site and in the technical office. Click any card to visit the app's dedicated page.",
+                expTag: "Field & Technical Office Experience",
+                expHeading: "Core Areas in the Projects Sector",
+                expDesc: "Extensive experience since 2011 in preparing and managing investment plan and infrastructure projects at the Ministry of Water Resources and Irrigation.",
+                exp1Title: "Contracts & BOQs",
+                exp1Desc: "Preparing engineering contracts, Bills of Quantities (BOQ), and cost estimates for national investment plan projects.",
+                exp2Title: "Technical & Shop Drawings",
+                exp2Desc: "Drafting and reviewing engineering blueprints, shop drawings, and precise longitudinal & cross-sectional profiles.",
+                exp3Title: "Bridges & Canal Rehabilitation",
+                exp3Desc: "Construction and replacement of waterway bridges, canal lining/rehabilitation, and embankment reinforcement.",
+                exp4Title: "Buildings & Housing Units",
+                exp4Desc: "Preparing technical documentation and supervising administrative buildings, residential units, and integrated infrastructure.",
+                contactTag: "Direct Contact",
+                contactHeading: "Have an Engineering or App Inquiry?",
+                contactDesc: "Feel free to reach out regarding my engineering applications, feature suggestions, or technical inquiries via my personal email.",
+                btnSendEmail: "Send Email",
+                btnCopy: "Copy",
+                copiedSuccess: "Email address copied to clipboard!",
+                footerRights: `© ${new Date().getFullYear()} Eng. Mohamed Gamil Ghazi El-Sheikh. All rights reserved.`,
+                footerTag: "Civil Engineering • Engineering Software Development",
+                viewAppPage: "Go to App Page",
+                featuredBadge: "Featured App",
+                availableOn: "Available on:",
+                keyFeatures: "Key Features:",
+                goToDedicatedPage: "Open Dedicated App Page"
+            }
+        };
+
+        let currentLang = 'ar';
+
+        // 4. دالة عرض بطاقات التطبيقات (Cards)
+        function renderApps() {
+            const grid = document.getElementById('appsGrid');
+            const t = translations[currentLang];
+            grid.innerHTML = '';
+
+            engineeringApps.forEach(app => {
+                if (app.isPlaceholder) {
+                    // بطاقة مخصصة لإضافة التطبيقات المستقبلية
+                    const placeholderCard = `
+                        <div class="rounded-3xl border-2 border-dashed border-slate-300 dark:border-slate-700 p-6 sm:p-8 flex flex-col items-center justify-center text-center bg-slate-50/50 dark:bg-slate-800/30 min-h-[320px]">
+                            <div class="w-14 h-14 rounded-2xl bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center text-2xl mb-4">
+                                <i class="fa-solid ${app.icon}"></i>
+                            </div>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">${app.category[currentLang]}</span>
+                            <h3 class="text-xl font-bold text-slate-700 dark:text-slate-200 mb-2">${app.title[currentLang]}</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed max-w-xs">
+                                ${app.shortDesc[currentLang]}
+                            </p>
+                        </div>
+                    `;
+                    grid.insertAdjacentHTML('beforeend', placeholderCard);
+                    return;
+                }
+
+                // بطاقة التطبيق التفاعلية القابلة للضغط
+                const storeBadges = app.stores.map(s => `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">
+                        <i class="${s.icon}"></i> ${s.name}
+                    </span>
+                `).join('');
+
+                const cardHtml = `
+                    <div onclick="handleAppClick('${app.id}')" 
+                         role="button" 
+                         tabindex="0"
+                         onkeypress="if(event.key==='Enter') handleAppClick('${app.id}')"
+                         class="group cursor-pointer rounded-3xl bg-white dark:bg-engineering-card border border-slate-200 dark:border-slate-700/80 shadow-md hover:shadow-2xl hover:border-primary-500 dark:hover:border-sky-400 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between overflow-hidden">
+                        
+                        <div>
+                            <!-- رأس البطاقة الملون -->
+                            <div class="h-36 bg-gradient-to-br ${app.gradient} p-6 relative flex items-between justify-between overflow-hidden">
+                                <div class="absolute inset-0 opacity-15 blueprint-bg"></div>
+                                <div class="relative z-10 flex items-center justify-between w-full">
+                                    <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white text-3xl shadow-lg group-hover:scale-110 transition-transform">
+                                        <i class="fa-solid ${app.icon}"></i>
+                                    </div>
+                                    ${app.featured ? `<span class="px-3 py-1 rounded-full bg-amber-400 text-slate-900 text-xs font-extrabold shadow-sm">${t.featuredBadge}</span>` : ''}
+                                </div>
+                            </div>
+
+                            <!-- محتوى البطاقة -->
+                            <div class="p-6">
+                                <span class="text-xs font-bold text-primary-600 dark:text-sky-400 uppercase tracking-wider block mb-1">
+                                    ${app.category[currentLang]}
+                                </span>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mb-3 group-hover:text-primary-600 dark:group-hover:text-sky-400 transition-colors">
+                                    ${app.title[currentLang]}
+                                </h3>
+                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+                                    ${app.shortDesc[currentLang]}
+                                </p>
+
+                                <!-- المتاجر المدعومة -->
+                                <div class="space-y-2">
+                                    <span class="text-[11px] font-semibold text-slate-400 block">${t.availableOn}</span>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        ${storeBadges}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- تذييل البطاقة (رابط الصفحة الخاصة بالتطبيق) -->
+                        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/70 border-t border-slate-100 dark:border-slate-700/70 flex items-center justify-between text-sm font-bold text-primary-600 dark:text-sky-400">
+                            <span>${t.viewAppPage}</span>
+                            <i class="fa-solid ${currentLang === 'ar' ? 'fa-arrow-left group-hover:-translate-x-1' : 'fa-arrow-right group-hover:translate-x-1'} transition-transform"></i>
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        }
+
+        // 5. التعامل مع الضغط على بطاقة التطبيق
+        function handleAppClick(appId) {
+            const app = engineeringApps.find(a => a.id === appId);
+            if (!app) return;
+
+            // إذا تم ضبط openModalFirst على false، ينتقل مباشرة إلى رابط صفحة التطبيق
+            if (!app.openModalFirst && app.pageUrl) {
+                window.location.href = app.pageUrl;
+                return;
+            }
+
+            // عرض الصفحة التفصيلية للتطبيق داخل نافذة تفاعلية + زر للانتقال لصفحة التطبيق المستقلة
+            const t = translations[currentLang];
+            const featuresList = app.features[currentLang].map(f => `
+                <li class="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-300">
+                    <i class="fa-solid fa-circle-check text-emerald-500 mt-1 shrink-0"></i>
+                    <span>${f}</span>
+                </li>
+            `).join('');
+
+            const storeButtons = app.stores.map(s => `
+                <a href="${s.url}" target="_blank" rel="noopener noreferrer" 
+                   class="flex-1 min-w-[140px] px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-primary-600 hover:text-white dark:hover:bg-sky-600 text-slate-800 dark:text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-sm">
+                    <i class="${s.icon} text-base"></i>
+                    <span>${s.name}</span>
+                </a>
+            `).join('');
+
+            const modalHtml = `
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${app.gradient} flex items-center justify-center text-white text-3xl shadow-lg shrink-0">
+                        <i class="fa-solid ${app.icon}"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-primary-600 dark:text-sky-400 uppercase">${app.category[currentLang]}</span>
+                        <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white">${app.title[currentLang]}</h3>
+                    </div>
+                </div>
+
+                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                    ${app.fullDesc[currentLang]}
+                </p>
+
+                <div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-4 sm:p-5 mb-6 border border-slate-200/70 dark:border-slate-700/70">
+                    <h4 class="font-bold text-sm text-slate-900 dark:text-white mb-3">${t.keyFeatures}</h4>
+                    <ul class="space-y-2.5">
+                        ${featuresList}
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <p class="text-xs font-bold text-slate-500 dark:text-slate-400">${t.availableOn}</p>
+                    <div class="flex flex-wrap gap-3">
+                        ${storeButtons}
+                    </div>
+                </div>
+
+                ${app.pageUrl ? `
+                <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+                    <a href="${app.pageUrl}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-xs sm:text-sm font-bold transition-colors">
+                        <span>${t.goToDedicatedPage}</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+                ` : ''}
+            `;
+
+            document.getElementById('modalContent').innerHTML = modalHtml;
+            const modal = document.getElementById('appModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAppModal() {
+            const modal = document.getElementById('appModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // إغلاق النافذة عند الضغط خارجها
+        document.getElementById('appModal').addEventListener('click', function(e) {
+            if (e.target === this) closeAppModal();
+        });
+
+        // 6. تبديل اللغة (العربية <-> الإنجليزية)
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const htmlEl = document.documentElement;
+            
+            htmlEl.setAttribute('lang', currentLang);
+            htmlEl.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+            
+            document.getElementById('langLabel').textContent = currentLang === 'ar' ? 'English' : 'العربية';
+            document.title = currentLang === 'ar' 
+                ? 'م. محمد جميل غازي الشيخ | مهندس مدني ومطور تطبيقات هندسية' 
+                : 'Eng. Mohamed Gamil El-Sheikh | Civil Engineer & App Developer';
+
+            // تحديث جميع النصوص الثابتة
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.innerHTML = translations[currentLang][key];
+                }
+            });
+
+            // إعادة رسم بطاقات التطبيقات باللغة الجديدة
+            renderApps();
+        }
+
+        // 7. تبديل الوضع الليلي والنهاري
+        function toggleTheme() {
+            const htmlEl = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            htmlEl.classList.toggle('dark');
+            
+            if (htmlEl.classList.contains('dark')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // 8. نسخ البريد الإلكتروني بأمان
+        function copyEmail() {
+            const email = "mu7amd.gamil@gmail.com";
+            const tempInput = document.createElement("input");
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = translations[currentLang].copiedSuccess;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // تهيئة الوضع الليلي وبطاقات التطبيقات عند التحميل
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('themeIcon').classList.replace('fa-moon', 'fa-sun');
+            }
+            renderApps();
+        });
+    </script>
 </body>
 </html>
